@@ -1,80 +1,44 @@
-# MIPS Assembly Programs
+# MIPS Assembly Coursework
 
-## Overview
-This repository contains a collection of MIPS assembly language programs created for the **SDEV-310-40** course. These programs demonstrate various concepts in MIPS assembly, including arithmetic operations, control flow, recursion, and string manipulation. The programs can be executed using MIPS simulators such as **SPIM** or **QtSPIM**.
+Course exercises and experiments retained by William Richmond from SDEV-310-40. This repository shows practice with registers, integer/floating-point arithmetic, branches, loops, memory, syscall I/O, and function calls. It is not a computing architecture implementation or a performance benchmark.
 
-## Programs
-Here’s a brief description of each program included in this repository:
+## Attribution and status
 
-1. **`Calculates two numbers.asm`**:
-   - Prompts the user for two integers and calculates the product, quotient, sum, and difference.
-   - Outputs the results to the console.
+These are historical coursework materials, including files named as examples or sample code. Their presence does not establish that every exercise was independently designed from scratch. Original comments are preserved; exact instructor/example provenance still needs confirmation before broader reuse. See LICENSE, subject to any third-party rights.
 
-2. **`Example 1 Multiply.asm`**:
-   - Multiplies two predefined integers and displays the result.
+Portfolio maintenance fixes a multiplication input-register error, value/address confusion in a function exercise, missing exit syscalls, string termination, and selected input boundaries. It also gives three experiment files descriptive names. The Fibonacci example uses an **iterative loop**, not recursion.
 
-3. **`Example 2 Fibonacci Series.asm`**:
-   - Generates the Fibonacci sequence up to a specified number of terms.
-   - Demonstrates the use of loops and recursion in MIPS.
+## Exercise index
 
-4. **`Example 3 odd or even.asm`**:
-   - Checks if a given integer is odd or even.
-   - Uses conditional branching to determine the result.
+| File | Purpose / sample check |
+|---|---|
+| `Calculates two numbers.asm` | Two-integer arithmetic; 8 and 2 give product 16, quotient 4, sum 10, difference 6. Zero/overflow division is reported as undefined. |
+| `Example 1 Multiply.asm` | Floating-point multiplication; 8 and 0.25 give 2.0. |
+| `Example 2 Fibonacci Series.asm` | First N terms, starting at 0; supports counts 0–46 within displayed signed 32-bit values. |
+| `Example 3 odd or even.asm` | Parity using bitwise AND; check -3, 0, and 4. |
+| `First conversion of a C program.asm` | Value-based addition function; prints 8. |
+| `First conversion of a C program 1.asm` | Alternative register implementation of the same function; prints 8. |
+| `First conversion of a C program.txt` | Historical C source/reference. |
+| `MIPS hello world.asm` | Concatenate two strings; prints Hello, world! |
+| `multiply_by_4.asm` | Shift-left arithmetic; 7 gives 28. |
+| `bitwise_and.asm` | Register bitwise AND; 5 AND 10 gives 0. |
+| `linear_function.asm` | Function call with saved registers; computes 3×7+5 = 26. |
+| `Sample code.asm` | Historical arithmetic menu example; options 1, 2, 3 select add, subtract, multiply. |
+| `SDEV-310-40 week6.asm` | Character-by-character string output with a busy-wait loop; the delay is not a reliable time measurement. |
+| `Text segment.asm` | Arithmetic register-inspection exercise with no printed output. |
 
-5. **`First conversion of a C program 1.asm`**:
-   - Translates a simple C program to MIPS assembly language (Part 1).
-   - Demonstrates basic variable usage and arithmetic operations.
+## Running and checking
 
-6. **`First conversion of a C program 2.asm`**:
-   - Continues the conversion of a simple C program (Part 2).
-   - Includes additional logic and control structures.
+Use a teaching simulator such as [MARS](https://github.com/dpetersanderson/MARS). Load **one file at a time**, assemble it, then run it with delayed branching disabled (the original exercises assume this setting). These simulator syscalls are not native operating-system APIs. Support in other simulators has not been verified.
 
-7. **`MIPS hello world.asm`**:
-   - A basic "Hello, World!" program in MIPS assembly.
-   - Demonstrates the use of system calls for printing strings.
+Use small inputs: general signed overflow handling is not implemented across all arithmetic exercises. The shift and low-word multiplication examples can discard high bits. Floating-point exercises use single precision. No hardware timing or production-readiness claims are made.
 
-8. **`multiply by 4.asm`**:
-   - Multiplies an integer by 4 using bitwise shifts.
-   - Highlights efficient arithmetic operations in MIPS.
+The exercise index provides sample checks. With Python and an independently installed MARS available, run:
 
-9. **`new 1.asm`** and **`new 2.asm`**:
-   - Placeholder programs with experimental code segments.
-   - May include various testing and practice examples.
+```sh
+python tests/check_examples.py --mars-classpath path/to/Mars.jar
+```
 
-10. **`Sample code.asm`**:
-    - A collection of sample MIPS code snippets for various operations.
-    - Includes examples of arithmetic, loops, and string manipulation.
+The script assembles every source file and executes 20 smoke cases. It leaves the busy-wait example at assembly-only verification. Pass `--java` to select a Java executable. The simulator itself is not bundled. These checks cover selected cases, not exhaustive instruction or overflow correctness.
 
-11. **`Text segment.asm`**:
-    - Demonstrates the use of the `.text` segment in MIPS assembly.
-    - Includes a simple program showcasing basic instructions.
-
-## Requirements
-- MIPS simulator (SPIM or QtSPIM recommended)
-- Basic understanding of MIPS assembly language
-
-## Usage
-1. Open any `.asm` file in a MIPS simulator (e.g., SPIM or QtSPIM).
-2. Load the program into the simulator.
-3. Run the program and follow the prompts (if any).
-4. View the output in the console.
-
-## Running the Programs
-- **QtSPIM**: 
-  1. Open QtSPIM.
-  2. Click **File > Open** and select the desired `.asm` file.
-  3. Click **Run > Go** to execute the program.
-
-- **SPIM**:
-  1. Open SPIM.
-  2. Load the `.asm` file using the **load** command.
-  3. Type **run** to start the execution.
-
-## License
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Contact
-If you have any questions or feedback, feel free to reach out via my [LinkedIn](https://www.linkedin.com/in/wrichmond/) or check out more of my projects on my [GitHub](https://github.com/wrich51697).
-
-## Acknowledgments
-- Thanks to Champlain College and the SDEV-310-40 course for providing a solid foundation in MIPS assembly language.
+William Richmond — [portfolio](https://www.wbr.it.com/).
