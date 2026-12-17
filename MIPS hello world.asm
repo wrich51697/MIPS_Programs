@@ -27,6 +27,7 @@ done:
     j done           # Jump back to done
 
 exit:
+    sb $zero, 0($a2)  # Explicitly terminate the concatenated string
     li $v0, 4        # System call code for printing a string
     la $a0, result   # Load address of result into $a0
     syscall          # Print the concatenated string

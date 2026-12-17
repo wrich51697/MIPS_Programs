@@ -38,7 +38,7 @@ main:
 
 addit:
     # Add x and y and return the result in v0
-    lw $t3, 0($a0)  # Load the value of x from memory into temporary register $t3
-    lw $t4, 0($a1)  # Load the value of y from memory into temporary register $t4
+    move $t3, $a0  # The caller passes a value, not a memory address
+    move $t4, $a1  # Keep the same value-based calling convention
     add $v0, $t3, $t4  # Add the values in $t3 and $t4 and store the result in $v0
     jr $ra             # Jump to the return address stored in $ra
